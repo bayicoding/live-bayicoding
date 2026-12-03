@@ -1,0 +1,256 @@
+<!-- Countdown Tahun Baru 2027, HTML + Tailwind + JavaScript -->
+<!-- Live Bayi Coding bareng Pasukan Dot -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menuju 2027</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;900&display=swap" rel="stylesheet">
+<style type="text/tailwindcss">
+    body { font-family: 'Outfit', sans-serif; }
+    .kartu { @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl py-6 shadow-2xl shadow-indigo-500/20; }
+    .angka { @apply block text-4xl md:text-7xl font-black tabular-nums; }
+    .label { @apply block text-xs md:text-sm uppercase tracking-widest text-slate-400 mt-2; }
+    .kilau { background: linear-gradient(90deg, #facc15, #f472b6, #818cf8, #facc15); background-size: 300% 100%; -webkit-background-clip: text; color: transparent; animation: geser 6s linear infinite; }
+    @keyframes geser { to { background-position: 300% 0; } }
+    .muncul { animation: naik 0.5s ease-out; }
+    @keyframes naik { from { opacity: 0; transform: translateY(12px); } }
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-white overflow-x-hidden">
+    <canvas id="langit" class="fixed inset-0 pointer-events-none"></canvas>
+
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-12 text-center">
+        <span class="px-4 py-1 rounded-full bg-white/10 border border-white/10 text-sm text-slate-300">Bayi Coding x Pasukan Dot</span>
+        <h1 id="judul" class="kilau text-5xl md:text-7xl font-black mt-5 mb-2">Menuju 2027</h1>
+        <p id="subjudul" class="text-slate-400 mb-10">Hitung mundur bareng sampai pergantian tahun</p>
+
+        <!-- kartu hitung mundur -->
+        <div class="grid grid-cols-4 gap-3 md:gap-5 w-full max-w-3xl">
+            <div class="kartu"><span id="hari" class="angka">00</span><span class="label">Hari</span></div>
+            <div class="kartu"><span id="jam" class="angka">00</span><span class="label">Jam</span></div>
+            <div class="kartu"><span id="menit" class="angka">00</span><span class="label">Menit</span></div>
+            <div class="kartu"><span id="detik" class="angka text-pink-400">00</span><span class="label">Detik</span></div>
+        </div>
+
+        <!-- progress tahun 2026 -->
+        <div class="w-full max-w-3xl mt-10">
+            <div class="flex justify-between text-sm text-slate-400 mb-2">
+                <span>Tahun 2026 sudah berjalan</span>
+                <span id="persen">0%</span>
+            </div>
+            <div class="h-3 bg-white/10 rounded-full overflow-hidden">
+                <div id="bar" class="h-full w-0 bg-gradient-to-r from-yellow-400 via-pink-500 to-indigo-500 rounded-full transition-all duration-700"></div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 justify-center mt-8">
+            <button onclick="pestaKembangApi()" class="px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-indigo-500 font-semibold hover:scale-105 transition">Nyalakan Kembang Api</button>
+            <button onclick="tesSepuluhDetik()" class="px-6 py-3 rounded-full bg-white/10 border border-white/20 font-semibold hover:bg-white/20 transition">Tes 10 Detik</button>
+        </div>
+
+        <!-- dinding harapan -->
+        <section class="kartu w-full max-w-3xl mt-12 p-6 text-left">
+            <h2 class="text-xl font-bold mb-1">Harapan Pasukan Dot di 2027</h2>
+            <p class="text-sm text-slate-400 mb-4">Tulis harapanmu, nanti ikut dirayakan kembang api</p>
+            <div class="flex flex-col md:flex-row gap-2 mb-5">
+                <input id="nama" placeholder="Nama" class="md:w-40 bg-white/10 border border-white/10 rounded-xl px-4 py-2 outline-none focus:border-pink-400">
+                <input id="harapan" placeholder="Harapanmu tahun depan" class="flex-1 bg-white/10 border border-white/10 rounded-xl px-4 py-2 outline-none focus:border-pink-400">
+                <button onclick="tambahHarapan()" class="bg-pink-500 hover:bg-pink-600 rounded-xl px-5 py-2 font-semibold">Kirim</button>
+            </div>
+            <div id="daftar" class="flex flex-wrap gap-2"></div>
+        </section>
+    </main>
+
+<script>
+    // ===== hitung mundur =====
+    const target = new Date(2027, 0, 1).getTime();
+    const awalTahun = new Date(2026, 0, 1).getTime();
+    let tujuan = target;
+    let sudahPesta = false;
+
+    function duaDigit(n) {
+        return String(n).padStart(2, "0");
+    }
+
+    function tulis(id, nilai) {
+        document.getElementById(id).textContent = duaDigit(nilai);
+    }
+
+    function hitung() {
+        const sisa = tujuan - Date.now();
+        if (sisa <= 0) {
+            tulis("hari", 0);
+            tulis("jam", 0);
+            tulis("menit", 0);
+            tulis("detik", 0);
+            if (!sudahPesta) tahunBaru();
+            return;
+        }
+        tulis("hari", Math.floor(sisa / 86400000));
+        tulis("jam", Math.floor(sisa / 3600000) % 24);
+        tulis("menit", Math.floor(sisa / 60000) % 60);
+        tulis("detik", Math.floor(sisa / 1000) % 60);
+
+        const persen = Math.min((Date.now() - awalTahun) / (target - awalTahun) * 100, 100);
+        document.getElementById("persen").textContent = persen.toFixed(2) + "%";
+        document.getElementById("bar").style.width = persen + "%";
+    }
+
+    function tahunBaru() {
+        sudahPesta = true;
+        document.getElementById("judul").textContent = "Selamat Tahun Baru 2027!";
+        document.getElementById("subjudul").textContent = "Semoga Pasukan Dot makin jago ngoding dan makin bahagia";
+        const pesta = setInterval(luncurkan, 300);
+        setTimeout(() => clearInterval(pesta), 15000);
+    }
+
+    function tesSepuluhDetik() {
+        tujuan = Date.now() + 10000;
+        sudahPesta = false;
+        document.getElementById("judul").textContent = "Menuju 2027";
+        document.getElementById("subjudul").textContent = "Mode tes: 10 detik lagi tahun baru!";
+    }
+
+    setInterval(hitung, 1000);
+    hitung();
+
+    // ===== langit dan kembang api =====
+    const kanvas = document.getElementById("langit");
+    const ctx = kanvas.getContext("2d");
+    let roket = [];
+    let percikan = [];
+    let bintang = [];
+
+    function ukuran() {
+        kanvas.width = innerWidth;
+        kanvas.height = innerHeight;
+        bintang = [];
+        for (let i = 0; i < 120; i++) {
+            bintang.push({
+                x: Math.random() * kanvas.width,
+                y: Math.random() * kanvas.height,
+                r: Math.random() * 1.5,
+                kedip: Math.random() * 6
+            });
+        }
+    }
+    addEventListener("resize", ukuran);
+    ukuran();
+
+    function luncurkan() {
+        roket.push({
+            x: kanvas.width * (0.15 + Math.random() * 0.7),
+            y: kanvas.height,
+            laju: 8 + Math.random() * 4,
+            puncak: kanvas.height * (0.15 + Math.random() * 0.3),
+            warna: Math.floor(Math.random() * 360)
+        });
+    }
+
+    function meledak(r) {
+        for (let i = 0; i < 70; i++) {
+            const sudut = Math.random() * Math.PI * 2;
+            const cepat = Math.random() * 5 + 1;
+            percikan.push({
+                x: r.x,
+                y: r.y,
+                vx: Math.cos(sudut) * cepat,
+                vy: Math.sin(sudut) * cepat,
+                hidup: 1,
+                warna: r.warna + Math.random() * 40
+            });
+        }
+    }
+
+    function gambar() {
+        // lapisan gelap tipis biar ada jejak cahaya
+        ctx.fillStyle = "rgba(2, 6, 23, 0.25)";
+        ctx.fillRect(0, 0, kanvas.width, kanvas.height);
+
+        ctx.fillStyle = "white";
+        bintang.forEach(b => {
+            b.kedip += 0.03;
+            ctx.globalAlpha = 0.4 + Math.sin(b.kedip) * 0.4;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        roket = roket.filter(r => {
+            r.y -= r.laju;
+            ctx.fillStyle = "hsl(" + r.warna + ", 100%, 70%)";
+            ctx.fillRect(r.x - 1.5, r.y, 3, 12);
+            if (r.y <= r.puncak) {
+                meledak(r);
+                return false;
+            }
+            return true;
+        });
+
+        percikan = percikan.filter(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.06;
+            p.vx *= 0.98;
+            p.hidup -= 0.012;
+            ctx.globalAlpha = Math.max(p.hidup, 0);
+            ctx.fillStyle = "hsl(" + p.warna + ", 100%, 60%)";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+            ctx.fill();
+            return p.hidup > 0;
+        });
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(gambar);
+    }
+    gambar();
+
+    function pestaKembangApi() {
+        for (let i = 0; i < 8; i++) {
+            setTimeout(luncurkan, i * 250);
+        }
+    }
+
+    // ===== dinding harapan =====
+    const harapan = [
+        { nama: "N D U Y", isi: "Sehat terus dan rezeki lancar" },
+        { nama: "windy", isi: "Makin jago ngoding" },
+        { nama: "seaaa", isi: "Bayi Coding tembus 5000 follower" },
+        { nama: "frinses andin", isi: "Semua impian tercapai" },
+        { nama: "azkiya", isi: "Lulus dengan nilai bagus" }
+    ];
+
+    function tampilkanHarapan() {
+        const daftar = document.getElementById("daftar");
+        daftar.innerHTML = "";
+        harapan.forEach(h => {
+            const kotak = document.createElement("div");
+            kotak.className = "muncul bg-white/10 border border-white/10 rounded-2xl px-4 py-2 text-sm";
+            const nama = document.createElement("b");
+            nama.className = "text-pink-300 mr-1";
+            nama.textContent = h.nama;
+            kotak.append(nama, h.isi);
+            daftar.appendChild(kotak);
+        });
+    }
+
+    function tambahHarapan() {
+        const nama = document.getElementById("nama").value.trim() || "Pasukan Dot";
+        const isi = document.getElementById("harapan").value.trim();
+        if (!isi) return;
+        harapan.unshift({ nama: nama, isi: isi });
+        tampilkanHarapan();
+        document.getElementById("harapan").value = "";
+        luncurkan();
+        luncurkan();
+    }
+
+    tampilkanHarapan();
+</script>
+</body>
+</html>

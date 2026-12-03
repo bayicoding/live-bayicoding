@@ -5,6 +5,7 @@ Tiap live punya folder sendiri: buka foldernya, ambil kodenya, coba jalankan sen
 
 | Tanggal | Proyek |
 |---|---|
+| 03-12-2026 | [Countdown Tahun Baru 2027, If Elif Else & Try Except Python (req burzz)](2026-12-03/) |
 | 25-11-2026 | [Logika Dasar Python (req uliinaa) + If Else C++ (req ima) + Switch Case & Array C++ (req winnysatang, wondergirl) + Do While C (req alik)](2026-11-25-logika-dasar-python/) |
 | 25-11-2026 | [Kompleksitas Waktu & Ruang Python](2026-11-25-kompleksitas-python/) |
 | 25-11-2026 | [Form HTML + PHP (req N D U Y ‼️)](2026-11-25-form-php/) |
