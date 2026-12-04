@@ -1,0 +1,48 @@
+<!-- Ambil Nomor Antrian Klinik (Tailwind) -->
+<!-- Request dari kak ziii -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Antrian Klinik</title>
+    <!-- Tailwind lewat CDN, tidak perlu install -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-sky-100">
+
+    <!-- kartu putih di tengah layar -->
+    <div class="bg-white w-80 p-8 rounded-3xl shadow-xl text-center">
+        <h1 class="text-2xl font-bold text-sky-700">Klinik Sehat</h1>
+        <p class="text-gray-400 text-sm mb-6">Ambil nomor antrian</p>
+
+        <select id="poli" class="w-full p-3 border rounded-xl mb-3">
+            <option value="A">Poli Umum</option>
+            <option value="B">Poli Gigi</option>
+            <option value="C">Poli Anak</option>
+        </select>
+
+        <button onclick="ambilNomor()" class="w-full p-3 rounded-xl bg-sky-600 text-white font-semibold hover:bg-sky-700 active:scale-95 transition">
+            Ambil Nomor
+        </button>
+
+        <!-- nomor dibuat besar biar gampang dibaca -->
+        <div id="nomor" class="text-6xl font-extrabold text-sky-600 mt-8">-</div>
+        <p id="info" class="text-gray-500 mt-2">Silakan pilih poli</p>
+    </div>
+
+    <script>
+        // simpan nomor terakhir untuk tiap poli
+        let antrian = { A: 0, B: 0, C: 0 };
+
+        function ambilNomor() {
+            let poli = document.getElementById("poli");
+            let kode = poli.value;
+            antrian[kode] = antrian[kode] + 1;
+
+            // contoh: A-001
+            let nomor = kode + "-" + String(antrian[kode]).padStart(3, "0");
+            document.getElementById("nomor").textContent = nomor;
+            document.getElementById("info").textContent = poli.selectedOptions[0].text;
+        }
+    </script>
+</body>
+</html>

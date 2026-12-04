@@ -1,0 +1,72 @@
+<!-- Web Ucapan Ulang Tahun Interaktif, HTML + Tailwind + JavaScript -->
+<!-- Spesial buat Pasukan Dot yang lagi ulang tahun -->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Selamat Ulang Tahun</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    .confetti { position: fixed; top: -20px; width: 10px; height: 14px; animation: jatuh 3s linear forwards; }
+    @keyframes jatuh { to { transform: translateY(110vh) rotate(720deg); } }
+    .api { animation: goyang 0.4s infinite alternate; }
+    @keyframes goyang { to { transform: scale(1.2) rotate(8deg); } }
+</style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-400 via-purple-400 to-indigo-500 overflow-hidden">
+    <div class="bg-white/90 w-80 p-7 rounded-3xl shadow-2xl text-center">
+        <!-- langkah 1: isi nama -->
+        <div id="langkah1">
+            <h1 class="text-2xl font-bold text-purple-600 mb-2">Siapa yang ulang tahun?</h1>
+            <input id="nama" class="w-full border-2 border-purple-300 rounded-full px-4 py-2 mb-4 text-center" placeholder="ketik namanya">
+            <button onclick="mulai()" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-full font-semibold">Buka Kejutan</button>
+        </div>
+
+        <!-- langkah 2: kue dan lilin -->
+        <div id="langkah2" class="hidden">
+            <p class="text-sm text-gray-500">Selamat ulang tahun</p>
+            <h1 id="judul" class="text-3xl font-bold text-pink-600 mb-4"></h1>
+            <div class="text-6xl mb-1"><span id="lilin" class="api inline-block">&#128293;</span></div>
+            <div class="text-7xl mb-4">&#127874;</div>
+            <p id="pesan" class="text-gray-600 mb-5">Klik tombol buat tiup lilinnya!</p>
+            <button id="tombol" onclick="tiup()" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-full font-semibold">Tiup Lilin</button>
+        </div>
+    </div>
+
+<script>
+    const doa = [
+        "Semoga makin sukses, sehat selalu, dan bahagia terus!",
+        "Semoga semua impianmu tercapai tahun ini!",
+        "Makin pinter ngoding, makin banyak rezeki!"
+    ];
+
+    function mulai() {
+        const nama = document.getElementById("nama").value.trim() || "Pasukan Dot";
+        document.getElementById("judul").textContent = nama;
+        document.getElementById("langkah1").classList.add("hidden");
+        document.getElementById("langkah2").classList.remove("hidden");
+    }
+
+    function tiup() {
+        document.getElementById("lilin").textContent = "\u{1F4A8}";
+        document.getElementById("lilin").classList.remove("api");
+        const acak = doa[Math.floor(Math.random() * doa.length)];
+        document.getElementById("pesan").textContent = acak;
+        document.getElementById("tombol").textContent = "Rayakan Lagi";
+        hujanConfetti();
+    }
+
+    function hujanConfetti() {
+        const warna = ["#f472b6", "#a78bfa", "#facc15", "#34d399", "#60a5fa"];
+        for (let i = 0; i < 80; i++) {
+            const c = document.createElement("div");
+            c.className = "confetti";
+            c.style.left = Math.random() * 100 + "vw";
+            c.style.background = warna[i % warna.length];
+            c.style.animationDelay = Math.random() + "s";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 4000);
+        }
+    }
+</script>
+</body>
+</html>

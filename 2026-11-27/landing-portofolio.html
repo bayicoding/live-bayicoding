@@ -1,0 +1,54 @@
+<!-- Landing Page Portofolio (Tailwind) -->
+<!-- Request dari kak nega -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Portofolio Nega</title>
+    <!-- Tailwind lewat CDN, tidak perlu install -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white">
+
+    <!-- menu atas -->
+    <nav class="flex justify-between items-center p-6">
+        <h1 class="text-xl font-bold text-teal-400">Nega.</h1>
+        <div class="space-x-6 text-slate-300">
+            <a href="#proyek" class="hover:text-teal-400">Proyek</a>
+            <a href="#kontak" class="hover:text-teal-400">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- bagian utama: kenalan singkat -->
+    <section class="text-center py-20 px-6">
+        <p class="text-teal-400 mb-2">Halo, aku</p>
+        <h2 class="text-5xl font-extrabold mb-4">Nega</h2>
+        <p class="text-slate-400 max-w-md mx-auto mb-8">Calon Frontend Developer yang suka bikin web rapi dan enak dipakai.</p>
+        <a href="#kontak" class="bg-teal-500 px-6 py-3 rounded-full font-semibold hover:bg-teal-600">Hubungi Aku</a>
+    </section>
+
+    <!-- daftar proyek dalam bentuk kartu -->
+    <section id="proyek" class="px-6 pb-20">
+        <h3 class="text-2xl font-bold text-center mb-8">Proyek</h3>
+        <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <div class="bg-slate-800 p-6 rounded-2xl hover:-translate-y-2 transition">
+                <h4 class="font-bold text-lg">Antrian Klinik</h4>
+                <p class="text-slate-400 text-sm">Ambil nomor antrian per poli.</p>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-2xl hover:-translate-y-2 transition">
+                <h4 class="font-bold text-lg">Kalkulator</h4>
+                <p class="text-slate-400 text-sm">Hitung cepat dengan JavaScript.</p>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-2xl hover:-translate-y-2 transition">
+                <h4 class="font-bold text-lg">To-Do List</h4>
+                <p class="text-slate-400 text-sm">Catat tugas harian.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- kontak di bagian bawah -->
+    <footer id="kontak" class="text-center py-10 bg-slate-800">
+        <p class="text-slate-300">Tertarik kerja sama?</p>
+        <p class="text-teal-400 font-semibold">nega@email.com</p>
+    </footer>
+</body>
+</html>

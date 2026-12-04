@@ -1,0 +1,223 @@
+<!-- Halaman Login Modern, HTML + Tailwind + JavaScript -->
+<!-- Live Bayi Coding bareng Pasukan Dot -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk | Bayi Coding</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style type="text/tailwindcss">
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .kolom { @apply w-full bg-stone-900/60 border border-stone-700 rounded-xl px-4 py-3 text-stone-100 placeholder-stone-500 outline-none transition focus:border-teal-500/70 focus:ring-4 focus:ring-teal-500/10; }
+    .label { @apply block text-sm text-stone-400 mb-1.5; }
+    .salah { @apply border-rose-400/70 focus:border-rose-400/70 focus:ring-rose-400/10; }
+    .getar { animation: getar 0.4s; }
+    @keyframes getar { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+    .muncul { animation: naik 0.4s ease-out; }
+    @keyframes naik { from { opacity: 0; transform: translateY(10px); } }
+</style>
+</head>
+<body class="min-h-screen bg-stone-950 text-stone-100 overflow-hidden">
+    <!-- cahaya lembut yang mengikuti kursor -->
+    <div id="cahaya" class="pointer-events-none fixed w-[500px] h-[500px] rounded-full bg-teal-500/10 blur-3xl -translate-x-1/2 -translate-y-1/2 transition-transform duration-300"></div>
+
+    <main class="relative z-10 min-h-screen grid md:grid-cols-2">
+        <!-- sisi kiri: sapaan -->
+        <section class="hidden md:flex flex-col justify-between p-12 border-r border-stone-800/80">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-600/20 border border-teal-500/30 grid place-items-center font-bold text-teal-300">B</div>
+                <span class="font-semibold text-stone-300">Bayi Coding</span>
+            </div>
+            <div>
+                <h1 class="text-4xl font-bold leading-tight text-stone-100">Belajar ngoding<br>pelan tapi pasti.</h1>
+                <p id="kutipan" class="text-stone-400 mt-4 max-w-sm transition-opacity duration-500">Masuk untuk lanjut belajar bareng Pasukan Dot.</p>
+            </div>
+            <p class="text-sm text-stone-600">Dibuat live di TikTok @bayi.coding</p>
+        </section>
+
+        <!-- sisi kanan: formulir -->
+        <section class="flex items-center justify-center p-6">
+            <div id="kartu" class="w-full max-w-sm muncul">
+                <h2 class="text-2xl font-bold">Selamat datang</h2>
+                <p class="text-stone-400 text-sm mt-1 mb-6">Masuk ke akunmu untuk melanjutkan</p>
+
+                <!-- tab masuk / daftar -->
+                <div class="relative grid grid-cols-2 bg-stone-900 border border-stone-800 rounded-xl p-1 mb-6">
+                    <div id="penanda" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-stone-800 rounded-lg transition-transform duration-300"></div>
+                    <button onclick="pilihTab('masuk')" class="relative py-2 text-sm font-medium">Masuk</button>
+                    <button onclick="pilihTab('daftar')" class="relative py-2 text-sm font-medium text-stone-400">Daftar</button>
+                </div>
+
+                <form id="formulir" class="space-y-4" novalidate>
+                    <div id="grupNama" class="hidden">
+                        <label class="label" for="nama">Nama</label>
+                        <input id="nama" class="kolom" placeholder="Nama panggilan">
+                    </div>
+                    <div>
+                        <label class="label" for="email">Email</label>
+                        <input id="email" type="email" class="kolom" placeholder="kamu@email.com" autocomplete="email">
+                        <p id="pesanEmail" class="text-xs text-rose-300 mt-1.5 hidden">Format email belum benar</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-between">
+                            <label class="label" for="sandi">Kata sandi</label>
+                            <a href="#" onclick="lupaSandi(event)" class="text-sm text-teal-400/80 hover:text-teal-300">Lupa?</a>
+                        </div>
+                        <div class="relative">
+                            <input id="sandi" type="password" class="kolom pr-16" placeholder="Minimal 6 karakter">
+                            <button type="button" id="intip" onclick="intipSandi()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-stone-400 hover:text-stone-200">Lihat</button>
+                        </div>
+                        <!-- kekuatan sandi -->
+                        <div class="flex gap-1 mt-2">
+                            <span class="batang h-1 flex-1 rounded-full bg-stone-800 transition-colors"></span>
+                            <span class="batang h-1 flex-1 rounded-full bg-stone-800 transition-colors"></span>
+                            <span class="batang h-1 flex-1 rounded-full bg-stone-800 transition-colors"></span>
+                            <span class="batang h-1 flex-1 rounded-full bg-stone-800 transition-colors"></span>
+                        </div>
+                        <p id="infoSandi" class="text-xs text-stone-500 mt-1.5">Ketik kata sandi</p>
+                    </div>
+
+                    <label class="flex items-center gap-2 text-sm text-stone-400 cursor-pointer select-none">
+                        <input id="ingat" type="checkbox" class="w-4 h-4 accent-teal-600">
+                        Ingat saya
+                    </label>
+
+                    <button id="tombol" type="submit" class="w-full flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-600 text-white font-semibold py-3 rounded-xl transition active:scale-[0.98]">
+                        <span id="putar" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                        <span id="teksTombol">Masuk</span>
+                    </button>
+                </form>
+
+                <p class="text-center text-xs text-stone-500 mt-6">Akun contoh: samudra@bayicoding.id / susu123</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- notifikasi kecil -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 bg-stone-800 border border-stone-700 text-sm px-5 py-3 rounded-xl shadow-xl transition-transform duration-300"></div>
+
+<script>
+    const akun = [
+        { nama: "samudra", email: "samudra@bayicoding.id", sandi: "susu123" },
+        { nama: "harada", email: "harada@bayicoding.id", sandi: "hiu2026" },
+    ];
+    let tab = "masuk";
+
+    const el = id => document.getElementById(id);
+
+    // cahaya mengikuti kursor
+    document.addEventListener("mousemove", e => {
+        el("cahaya").style.transform = `translate(${e.clientX - 250}px, ${e.clientY - 250}px)`;
+    });
+
+    // kutipan berganti tiap 4 detik
+    const kutipan = [
+        "Masuk untuk lanjut belajar bareng Pasukan Dot.",
+        "Error itu bukan musuh, itu guru.",
+        "Satu baris kode hari ini lebih baik dari nol.",
+        "Ngoding pelan-pelan, yang penting jalan.",
+    ];
+    let urutan = 0;
+    setInterval(() => {
+        urutan = (urutan + 1) % kutipan.length;
+        el("kutipan").style.opacity = 0;
+        setTimeout(() => { el("kutipan").textContent = kutipan[urutan]; el("kutipan").style.opacity = 1; }, 500);
+    }, 4000);
+
+    function pilihTab(nama) {
+        tab = nama;
+        const tombolTab = document.querySelectorAll("#penanda ~ button");
+        el("penanda").style.transform = nama === "daftar" ? "translateX(100%)" : "translateX(0)";
+        tombolTab[0].classList.toggle("text-stone-400", nama !== "masuk");
+        tombolTab[1].classList.toggle("text-stone-400", nama !== "daftar");
+        el("grupNama").classList.toggle("hidden", nama !== "daftar");
+        el("teksTombol").textContent = nama === "daftar" ? "Buat Akun" : "Masuk";
+    }
+
+    function intipSandi() {
+        const terlihat = el("sandi").type === "text";
+        el("sandi").type = terlihat ? "password" : "text";
+        el("intip").textContent = terlihat ? "Lihat" : "Tutup";
+    }
+
+    // hitung kekuatan kata sandi
+    el("sandi").addEventListener("input", () => {
+        const s = el("sandi").value;
+        let skor = 0;
+        if (s.length >= 6) skor++;
+        if (/[A-Z]/.test(s)) skor++;
+        if (/[0-9]/.test(s)) skor++;
+        if (/[^A-Za-z0-9]/.test(s) || s.length >= 12) skor++;
+        const warna = ["bg-rose-400/70", "bg-amber-400/70", "bg-teal-500/70", "bg-teal-400"];
+        const info = ["Terlalu lemah", "Lumayan", "Kuat", "Kuat sekali"];
+        document.querySelectorAll(".batang").forEach((b, i) => {
+            b.className = "batang h-1 flex-1 rounded-full transition-colors " + (i < skor ? warna[skor - 1] : "bg-stone-800");
+        });
+        el("infoSandi").textContent = s ? info[Math.max(skor - 1, 0)] : "Ketik kata sandi";
+    });
+
+    // cek email saat diketik
+    el("email").addEventListener("input", () => {
+        const benar = /^\S+@\S+\.\S+$/.test(el("email").value) || !el("email").value;
+        el("email").classList.toggle("salah", !benar);
+        el("pesanEmail").classList.toggle("hidden", benar);
+    });
+
+    function toast(pesan) {
+        el("toast").textContent = pesan;
+        el("toast").style.transform = "translate(-50%, 0)";
+        setTimeout(() => el("toast").style.transform = "translate(-50%, 6rem)", 2500);
+    }
+
+    function getarkan() {
+        el("kartu").classList.remove("getar");
+        void el("kartu").offsetWidth;
+        el("kartu").classList.add("getar");
+    }
+
+    function lupaSandi(e) {
+        e.preventDefault();
+        toast("Link reset dikirim ke email kamu (pura-pura)");
+    }
+
+    el("formulir").addEventListener("submit", e => {
+        e.preventDefault();
+        const email = el("email").value.trim();
+        const sandi = el("sandi").value;
+        if (!email || sandi.length < 6) { getarkan(); toast("Isi email dan kata sandi dulu ya"); return; }
+
+        el("putar").classList.remove("hidden");
+        el("teksTombol").textContent = "Memeriksa...";
+        el("tombol").disabled = true;
+
+        setTimeout(() => {
+            el("putar").classList.add("hidden");
+            el("tombol").disabled = false;
+            if (tab === "daftar") {
+                akun.push({ nama: el("nama").value.trim() || "Pasukan Dot", email: email, sandi: sandi });
+                toast("Akun dibuat, silakan masuk");
+                pilihTab("masuk");
+                return;
+            }
+            el("teksTombol").textContent = "Masuk";
+            const cocok = akun.find(a => a.email === email && a.sandi === sandi);
+            if (!cocok) { getarkan(); toast("Email atau kata sandi salah"); return; }
+            if (el("ingat").checked) localStorage.setItem("emailBayi", email);
+            el("kartu").innerHTML = `
+                <div class="text-center muncul">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-teal-600/20 border border-teal-500/30 grid place-items-center text-2xl text-teal-300">&#10003;</div>
+                    <h2 class="text-2xl font-bold mt-5">Halo, ${cocok.nama}!</h2>
+                    <p class="text-stone-400 mt-2">Kamu berhasil masuk. Selamat belajar!</p>
+                    <button onclick="location.reload()" class="mt-6 px-6 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 transition">Keluar</button>
+                </div>`;
+        }, 1200);
+    });
+
+    // isi email otomatis kalau pernah centang "Ingat saya"
+    const tersimpan = localStorage.getItem("emailBayi");
+    if (tersimpan) { el("email").value = tersimpan; el("ingat").checked = true; }
+</script>
+</body>
+</html>

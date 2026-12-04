@@ -1,0 +1,32 @@
+[
+    {
+        "nama": "harada",
+        "susu": 12,
+        "umur": 17,
+        "kota": "Jakarta"
+    },
+    {
+        "nama": "cayaaa",
+        "susu": 8,
+        "umur": 19,
+        "kota": "Bandung"
+    },
+    {
+        "nama": "ceci",
+        "susu": 8,
+        "umur": 18,
+        "kota": "Bali"
+    },
+    {
+        "nama": "yel",
+        "susu": 5,
+        "umur": 20,
+        "kota": "Medan"
+    },
+    {
+        "nama": "samudra",
+        "susu": 3,
+        "umur": 21,
+        "kota": "Surabaya"
+    }
+]
