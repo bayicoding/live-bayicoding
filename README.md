@@ -18,3 +18,52 @@ Tiap live punya folder sendiri: buka foldernya, ambil kodenya, coba jalankan sen
 | 23-11-2026 | [Kalkulator](2026-11-23-kalkulator/) |
 
 Mau request proyek? Tulis di komen saat live ya, Pasukan Dot!
+
+---
+
+## 🍼 Bayi Coding Juga Buka Jasa, Loh!
+
+Selain ngoding live di TikTok, Bayi Coding juga bisa bantu kamu langsung. Mulai dari pelajar, mahasiswa, sampai pemilik usaha, semua boleh ngobrol dulu, gratis konsultasi awal.
+
+💰 **Harga bersahabat, mulai dari Rp5.000 aja!**
+
+### 📚 Pendampingan Belajar & Tugas
+- **Sekolah**: bimbingan dan penjelasan tugas mata pelajaran apa pun, sampai kamu benar-benar paham materinya.
+- **Kuliah**: pendampingan tugas mata kuliah apa pun, dari pemrograman, matematika, sampai teori.
+
+### 🧑‍🏫 Kelas & Workshop
+- **Kelas/mentoring ngoding privat**: untuk pemula, persiapan magang, atau belajar AI.
+- **Workshop untuk sekolah/kampus**: tema ngoding atau pemanfaatan AI.
+- **Review kode & portofolio GitHub**: biar makin siap waktu melamar kerja.
+
+### 🎓 Konsultasi Skripsi & Aplikasi
+- Konsultasi skripsi: cari judul, susun metodologi, sampai persiapan sidang.
+- Konsultasi aplikasi untuk skripsi atau tugas akhir: rancangan sistem, database, dan cara menjelaskannya ke dosen penguji.
+
+### 📝 Pendampingan Penulisan Jurnal
+- Bimbingan menulis jurnal ilmiah dengan judul apa pun, dari struktur artikel, sitasi, sampai format sesuai template.
+- Pendampingan persiapan submit ke jurnal terakreditasi **SINTA 3 / 5 / 6**, atau sekadar untuk latihan tanpa terbit.
+
+### 💻 Kolaborasi Pembuatan Aplikasi
+- Sistem aplikasi **web** dan **Android**, dibuat dari nol sesuai kebutuhan.
+- **Integrasi Accurate**: sambungkan Accurate ke sistem yang sudah kamu punya, atau kita buatkan sistemnya dari nol sekalian.
+- **Landing page & website UMKM**: toko online, company profile, dan katalog produk.
+- **Perbaikan bug & maintenance**: aplikasi yang sudah ada tapi error, atau perlu fitur baru.
+- **Deploy & hosting**: bantu pasang aplikasi ke server, lengkap dengan domain dan SSL.
+- **Dashboard & laporan otomatis**: olah data dari Excel, Google Sheets, atau Accurate jadi laporan yang langsung siap dibaca.
+
+### 🤖 Integrasi Agentic AI
+- Hubungkan aplikasi web/app kamu dengan agentic AI seperti **n8n**, **Hermes**, **OpenClaw**, atau platform lain yang kamu pakai.
+- Otomatisasi alur kerja: balas chat, olah data, laporan otomatis, dan lainnya.
+
+### 🎬 Pembuatan Video ala Bayi Coding
+- Video ngoding dengan gaya Bayi Coding, judul dan topik apa pun sesuai request kamu.
+
+---
+
+**Tertarik?** Harga bersahabat, mulai dari **Rp5.000** aja. Ceritakan kebutuhanmu lewat:
+
+- 📱 **WhatsApp**: [0851-4490-4215](https://wa.me/6285144904215)
+- 🎥 **TikTok**: [@bayi.coding](https://www.tiktok.com/@bayi.coding)
+
+Bayi siap bantu, sambil ngempeng.
