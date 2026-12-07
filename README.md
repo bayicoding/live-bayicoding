@@ -1,25 +1,6 @@
 # 🍼 Ngoding Bareng Bayi Coding
 
 Kumpulan kode dari live coding TikTok **@bayi.coding**.
-Tiap live punya folder sendiri di [`review-live-coding/`](review-live-coding/): buka foldernya, ambil kodenya, coba jalankan sendiri!
-
-| Tanggal | Proyek |
-|---|---|
-| 04-12-2026 | [Halaman Login Modern & Sorting JSON Python (req cayaaa)](review-live-coding/2026-12-04/) |
-| 03-12-2026 | [Countdown Tahun Baru 2027, If Elif Else & Try Except Python (req burzz)](review-live-coding/2026-12-03/) |
-| 27-11-2026 | [2026-11-27](review-live-coding/2026-11-27/) |
-| 26-11-2026 | [2026-11-26](review-live-coding/2026-11-26/) |
-| 25-11-2026 | [2026-11-25-logika-dasar-python](review-live-coding/2026-11-25-logika-dasar-python/) |
-| 25-11-2026 | [Kompleksitas Waktu & Ruang Python](review-live-coding/2026-11-25-kompleksitas-python/) |
-| 25-11-2026 | [Form HTML + PHP (req N D U Y ‼️)](review-live-coding/2026-11-25-form-php/) |
-| 25-11-2026 | [Dropdown Menu CSS (req lwi)](review-live-coding/2026-11-25-dropdown-menu/) |
-| 25-11-2026 | [2026-11-25-belajar-python-dasar](review-live-coding/2026-11-25-belajar-python-dasar/) |
-| 24-11-2026 | [Array & Rekursif Python](review-live-coding/2026-11-24-kalkulator-c/) |
-| 23-11-2026 | [Kalkulator](review-live-coding/2026-11-23-kalkulator/) |
-
-Mau request proyek? Tulis di komen saat live ya, Pasukan Dot!
-
----
 
 ## 🍼 Bayi Coding Juga Buka Jasa, Loh!
 
@@ -67,3 +48,25 @@ Selain ngoding live di TikTok, Bayi Coding juga bisa bantu kamu langsung. Mulai 
 - 🎥 **TikTok**: [@bayi.coding](https://www.tiktok.com/@bayi.coding)
 
 Bayi siap bantu, sambil ngempeng.
+
+---
+
+## 📂 Review Live Coding
+
+Tiap live punya folder sendiri di [`review-live-coding/`](review-live-coding/): buka foldernya, ambil kodenya, coba jalankan sendiri!
+
+| Tanggal | Proyek |
+|---|---|
+| 04-12-2026 | [Halaman Login Modern & Sorting JSON Python (req cayaaa)](review-live-coding/2026-12-04/) |
+| 03-12-2026 | [Countdown Tahun Baru 2027, If Elif Else & Try Except Python (req burzz)](review-live-coding/2026-12-03/) |
+| 27-11-2026 | [2026-11-27](review-live-coding/2026-11-27/) |
+| 26-11-2026 | [2026-11-26](review-live-coding/2026-11-26/) |
+| 25-11-2026 | [2026-11-25-logika-dasar-python](review-live-coding/2026-11-25-logika-dasar-python/) |
+| 25-11-2026 | [Kompleksitas Waktu & Ruang Python](review-live-coding/2026-11-25-kompleksitas-python/) |
+| 25-11-2026 | [Form HTML + PHP (req N D U Y ‼️)](review-live-coding/2026-11-25-form-php/) |
+| 25-11-2026 | [Dropdown Menu CSS (req lwi)](review-live-coding/2026-11-25-dropdown-menu/) |
+| 25-11-2026 | [2026-11-25-belajar-python-dasar](review-live-coding/2026-11-25-belajar-python-dasar/) |
+| 24-11-2026 | [Array & Rekursif Python](review-live-coding/2026-11-24-kalkulator-c/) |
+| 23-11-2026 | [Kalkulator](review-live-coding/2026-11-23-kalkulator/) |
+
+Mau request proyek? Tulis di komen saat live ya, Pasukan Dot!
