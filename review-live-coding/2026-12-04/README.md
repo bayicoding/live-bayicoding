@@ -4,7 +4,14 @@ Live coding TikTok **@bayi.coding**, 04-12-2026. Kode ini diketik bareng Pasukan
 
 ## 📂 File
 
+- [`backend-js.js`](backend-js.js) (JavaScript)
+- [`chart-donat.html`](chart-donat.html) (HTML)
 - [`login-modern.html`](login-modern.html) (HTML)
+- [`perulangan`](perulangan)
+- [`perulangan-cpp.cpp`](perulangan-cpp.cpp) (C++)
+- [`python-dasar-1.py`](python-dasar-1.py) (Python)
+- [`python-dasar-2.py`](python-dasar-2.py) (Python)
+- [`python-dasar-3.py`](python-dasar-3.py) (Python)
 - [`sorting-python.py`](sorting-python.py) (Python)
 - [`top-susu.json`](top-susu.json)
 

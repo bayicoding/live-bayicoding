@@ -1,0 +1,172 @@
+<!-- Kalkulator ala HP pakai HTML + Tailwind + JavaScript -->
+<!-- Live Bayi Coding bareng Pasukan Dot -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator HP | Bayi Coding</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style type="text/tailwindcss">
+    .tombol { @apply h-16 rounded-full text-2xl font-medium transition active:scale-90 active:brightness-125; }
+    .angka { @apply bg-zinc-800 text-white; }
+    .fungsi { @apply bg-zinc-400 text-black; }
+    .operasi { @apply bg-orange-500 text-white; }
+    .aktif { @apply bg-white text-orange-500; }
+</style>
+</head>
+<body class="min-h-screen bg-zinc-950 flex items-center justify-center">
+
+    <!-- badan HP -->
+    <div class="w-80 bg-black rounded-[3rem] p-5 border-4 border-zinc-800 shadow-2xl">
+        <!-- poni kamera -->
+        <div class="mx-auto w-24 h-6 bg-zinc-900 rounded-full mb-6"></div>
+
+        <!-- layar hasil -->
+        <div class="h-32 flex flex-col justify-end items-end px-2 mb-4">
+            <p id="riwayat" class="text-zinc-500 text-lg h-7"></p>
+            <p id="layar" class="text-white text-6xl font-light truncate w-full text-right">0</p>
+        </div>
+
+        <!-- tombol -->
+        <div class="grid grid-cols-4 gap-3">
+            <button class="tombol fungsi" data-aksi="hapus">AC</button>
+            <button class="tombol fungsi" data-aksi="balik">+/-</button>
+            <button class="tombol fungsi" data-aksi="persen">%</button>
+            <button class="tombol operasi" data-op="/">÷</button>
+
+            <button class="tombol angka" data-angka="7">7</button>
+            <button class="tombol angka" data-angka="8">8</button>
+            <button class="tombol angka" data-angka="9">9</button>
+            <button class="tombol operasi" data-op="x">×</button>
+
+            <button class="tombol angka" data-angka="4">4</button>
+            <button class="tombol angka" data-angka="5">5</button>
+            <button class="tombol angka" data-angka="6">6</button>
+            <button class="tombol operasi" data-op="-">−</button>
+
+            <button class="tombol angka" data-angka="1">1</button>
+            <button class="tombol angka" data-angka="2">2</button>
+            <button class="tombol angka" data-angka="3">3</button>
+            <button class="tombol operasi" data-op="+">+</button>
+
+            <button class="tombol angka col-span-2 text-left pl-7" data-angka="0">0</button>
+            <button class="tombol angka" data-angka=".">,</button>
+            <button class="tombol operasi" data-aksi="hasil">=</button>
+        </div>
+
+        <!-- garis bawah HP -->
+        <div class="mx-auto w-28 h-1.5 bg-zinc-700 rounded-full mt-6"></div>
+    </div>
+
+<script>
+    const layar = document.getElementById("layar");
+    const riwayat = document.getElementById("riwayat");
+    const simbol = { "+": "+", "-": "−", "x": "×", "/": "÷" };
+
+    let sekarang = "0";
+    let sebelumnya = null;
+    let operasi = null;
+    let angkaBaru = true;
+
+    // tampilkan angka pakai format Indonesia (titik ribuan, koma desimal)
+    function tampil() {
+        const [bulat, desimal] = sekarang.split(".");
+        let teks = Number(bulat).toLocaleString("id-ID");
+        if (sekarang.startsWith("-") && teks === "0") teks = "-0";
+        if (desimal !== undefined) teks += "," + desimal;
+        layar.textContent = teks;
+        layar.classList.toggle("text-4xl", teks.length > 9);
+        layar.classList.toggle("text-6xl", teks.length <= 9);
+    }
+
+    function hitung(a, b, op) {
+        if (op === "+") return a + b;
+        if (op === "-") return a - b;
+        if (op === "x") return a * b;
+        if (op === "/") return b === 0 ? "Error" : a / b;
+    }
+
+    function tandaiOperasi(op) {
+        document.querySelectorAll("[data-op]").forEach(t => {
+            t.classList.toggle("aktif", t.dataset.op === op);
+        });
+    }
+
+    function ketikAngka(angka) {
+        if (angkaBaru) {
+            sekarang = angka === "." ? "0." : angka;
+            angkaBaru = false;
+        } else {
+            if (angka === "." && sekarang.includes(".")) return;
+            if (sekarang.replace("-", "").replace(".", "").length >= 9) return;
+            sekarang = sekarang === "0" && angka !== "." ? angka : sekarang + angka;
+        }
+        tandaiOperasi(null);
+        tampil();
+    }
+
+    function pilihOperasi(op) {
+        if (operasi && !angkaBaru) selesai();
+        sebelumnya = parseFloat(sekarang);
+        operasi = op;
+        angkaBaru = true;
+        riwayat.textContent = layar.textContent + " " + simbol[op];
+        tandaiOperasi(op);
+    }
+
+    function selesai() {
+        if (operasi === null) return;
+        const kedua = parseFloat(sekarang);
+        const hasil = hitung(sebelumnya, kedua, operasi);
+        riwayat.textContent = riwayat.textContent + " " + layar.textContent + " =";
+        operasi = null;
+        angkaBaru = true;
+        tandaiOperasi(null);
+        if (hasil === "Error") {
+            sekarang = "0";
+            layar.textContent = "Error";
+            return;
+        }
+        sekarang = String(parseFloat(hasil.toPrecision(9)));
+        tampil();
+    }
+
+    document.querySelectorAll("button").forEach(tombol => {
+        tombol.addEventListener("click", () => {
+            const { angka, op, aksi } = tombol.dataset;
+            if (angka) ketikAngka(angka);
+            if (op) pilihOperasi(op);
+            if (aksi === "hasil") selesai();
+            if (aksi === "hapus") {
+                sekarang = "0";
+                sebelumnya = null;
+                operasi = null;
+                angkaBaru = true;
+                riwayat.textContent = "";
+                tandaiOperasi(null);
+                tampil();
+            }
+            if (aksi === "balik") {
+                sekarang = sekarang.startsWith("-") ? sekarang.slice(1) : "-" + sekarang;
+                tampil();
+            }
+            if (aksi === "persen") {
+                sekarang = String(parseFloat(sekarang) / 100);
+                tampil();
+            }
+        });
+    });
+
+    // bisa juga pakai keyboard laptop
+    document.addEventListener("keydown", e => {
+        if ("0123456789".includes(e.key)) ketikAngka(e.key);
+        if (e.key === "." || e.key === ",") ketikAngka(".");
+        if (e.key === "+" || e.key === "-" || e.key === "/") pilihOperasi(e.key);
+        if (e.key === "*" || e.key === "x") pilihOperasi("x");
+        if (e.key === "Enter" || e.key === "=") selesai();
+        if (e.key === "Escape") document.querySelector("[data-aksi=hapus]").click();
+    });
+</script>
+</body>
+</html>

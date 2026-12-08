@@ -57,6 +57,8 @@ Tiap live punya folder sendiri di [`review-live-coding/`](review-live-coding/): 
 
 | Tanggal | Proyek |
 |---|---|
+| 08-12-2026 | [Kalkulator HP](review-live-coding/2026-12-08/) |
+| 07-12-2026 | [CSS Lanjutan (req 🤡)](review-live-coding/2026-12-07/) |
 | 04-12-2026 | [Halaman Login Modern & Sorting JSON Python (req cayaaa)](review-live-coding/2026-12-04/) |
 | 03-12-2026 | [Countdown Tahun Baru 2027, If Elif Else & Try Except Python (req burzz)](review-live-coding/2026-12-03/) |
 | 27-11-2026 | [2026-11-27](review-live-coding/2026-11-27/) |

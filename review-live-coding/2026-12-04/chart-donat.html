@@ -1,0 +1,36 @@
+<!-- Chart Donat pakai HTML + Tailwind CSS -->
+<!-- Request dari kak RexTROMZ -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chart Donat | Bayi Coding</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-950 flex items-center justify-center">
+
+<div class="bg-slate-900 rounded-3xl p-10 w-[420px] shadow-2xl">
+  <h1 class="text-white text-2xl font-bold">Top 4 Kampus</h1>
+  <p class="text-slate-400 mb-8">Absen Pasukan Dot live hari ini</p>
+
+  <!-- donat: lingkaran conic-gradient, tengahnya ditutup lingkaran kecil -->
+  <div class="relative w-56 h-56 mx-auto rounded-full"
+    style="background: conic-gradient(#f43f5e 0% 29%, #3b82f6 29% 58%, #22c55e 58% 82%, #eab308 82% 100%)">
+    <div class="absolute inset-8 bg-slate-900 rounded-full flex flex-col items-center justify-center">
+      <span class="text-white text-4xl font-bold">17</span>
+      <span class="text-slate-400 text-sm">mahasiswa</span>
+    </div>
+  </div>
+
+  <!-- keterangan warna -->
+  <ul class="mt-8 space-y-3 text-white">
+    <li class="flex justify-between"><span><span class="inline-block w-3 h-3 rounded-full bg-rose-500 mr-2"></span>Telkom University</span><b>29%</b></li>
+    <li class="flex justify-between"><span><span class="inline-block w-3 h-3 rounded-full bg-blue-500 mr-2"></span>UM</span><b>29%</b></li>
+    <li class="flex justify-between"><span><span class="inline-block w-3 h-3 rounded-full bg-green-500 mr-2"></span>Universitas Terbuka</span><b>24%</b></li>
+    <li class="flex justify-between"><span><span class="inline-block w-3 h-3 rounded-full bg-yellow-500 mr-2"></span>ITB</span><b>18%</b></li>
+  </ul>
+</div>
+
+</body>
+</html>
