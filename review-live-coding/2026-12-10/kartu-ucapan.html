@@ -1,0 +1,312 @@
+<!-- Kartu ucapan Natal & Tahun Baru: amplop bisa dibuka -->
+<!-- Live Bayi Coding bareng Pasukan Dot -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartu Ucapan | Bayi Coding</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&display=swap">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #1d3b2f;
+        font-family: "Cormorant Garamond", serif;
+        overflow: hidden;
+    }
+
+    /* salju */
+    .salju {
+        position: fixed;
+        top: -10px;
+        background: #fff;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: jatuh linear infinite;
+    }
+    @keyframes jatuh {
+        to { transform: translate(40px, 110vh); }
+    }
+
+    .panggung { display: grid; place-items: center; }
+    .panggung > * { grid-area: 1 / 1; }
+
+    /* amplop */
+    .amplop {
+        position: relative;
+        width: 340px;
+        height: 220px;
+        background: #b98e62;
+        cursor: pointer;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+    }
+    .saku {
+        position: absolute;
+        inset: 0;
+        background: #d6b088;
+        clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+        z-index: 2;
+    }
+    .tutup {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 60%;
+        background: #c79f74;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top;
+        transition: transform .6s, z-index 0s .3s;
+        z-index: 3;
+    }
+    .segel {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 48px;
+        height: 48px;
+        margin-left: -24px;
+        border-radius: 50%;
+        background: #9e1b1f;
+        color: #f3d9b1;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        font-weight: 700;
+        box-shadow: 0 3px 0 #6d1013;
+        z-index: 4;
+        transition: opacity .3s;
+    }
+    .amplop.buka .tutup { transform: rotateX(180deg); z-index: 0; }
+    .amplop.buka .segel { opacity: 0; }
+    .amplop.buka { animation: turun .9s .8s forwards; }
+    @keyframes turun {
+        to { transform: translateY(70vh) rotate(8deg); opacity: 0; }
+    }
+
+    .petunjuk {
+        margin-top: 300px;
+        font-family: "Caveat", cursive;
+        font-size: 24px;
+        color: #e9dcc3;
+        transition: opacity .3s;
+    }
+
+    /* kartu */
+    .kartu {
+        position: relative;
+        width: min(430px, 90vw);
+        padding: 44px 38px 32px;
+        background: #f7f0e3;
+        color: #2b2a26;
+        outline: 1px solid #c9b48f;
+        outline-offset: -12px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, .4);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(80px) scale(.6);
+        transition: opacity .8s, transform .8s;
+    }
+    .kartu.muncul {
+        opacity: 1;
+        pointer-events: auto;
+        transform: rotate(-1.5deg);
+    }
+
+    .prangko {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        width: 62px;
+        height: 74px;
+        background: #9e1b1f;
+        border: 4px dotted #f7f0e3;
+        outline: 1px solid #9e1b1f;
+        color: #f3d9b1;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+    .cap {
+        position: absolute;
+        top: 60px;
+        right: 76px;
+        width: 72px;
+        height: 72px;
+        border: 2px solid rgba(43, 42, 38, .35);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: rgba(43, 42, 38, .5);
+        transform: rotate(-18deg);
+        z-index: 1;
+    }
+
+    .kecil {
+        font-size: 12px;
+        letter-spacing: .25em;
+        text-transform: uppercase;
+        color: #9e1b1f;
+    }
+    h1 {
+        font-size: 44px;
+        line-height: 1.05;
+        margin: 14px 0 18px;
+    }
+    h1 em { color: #1d3b2f; }
+
+    .pesan {
+        min-height: 140px;
+        font-family: "Caveat", cursive;
+        font-size: 24px;
+        line-height: 1.35;
+        white-space: pre-line;
+        border-top: 1px dashed #c9b48f;
+        padding-top: 14px;
+    }
+    .ttd {
+        margin-top: 10px;
+        text-align: right;
+        font-family: "Caveat", cursive;
+        font-size: 28px;
+        font-weight: 700;
+        opacity: 0;
+        transition: opacity 1s;
+    }
+    .ttd.tampil { opacity: 1; }
+
+    .kirim {
+        display: flex;
+        gap: 8px;
+        margin-top: 22px;
+    }
+    .kirim input {
+        flex: 1;
+        padding: 10px 12px;
+        border: 1px solid #c9b48f;
+        background: transparent;
+        font: inherit;
+        font-size: 17px;
+    }
+    .kirim button {
+        padding: 10px 16px;
+        border: 0;
+        background: #1d3b2f;
+        color: #f7f0e3;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .link {
+        margin-top: 8px;
+        font-size: 14px;
+        word-break: break-all;
+        color: #6b6457;
+    }
+</style>
+</head>
+<body>
+
+    <div class="panggung">
+        <!-- amplop tertutup -->
+        <div class="amplop" id="amplop">
+            <div class="tutup"></div>
+            <div class="saku"></div>
+            <div class="segel">B</div>
+        </div>
+        <p class="petunjuk" id="petunjuk">ketuk amplopnya</p>
+
+        <!-- isi kartu -->
+        <div class="kartu" id="kartu">
+            <div class="prangko">POS<br>2027</div>
+            <div class="cap">10 DES<br>2026</div>
+
+            <p class="kecil">Natal &amp; Tahun Baru</p>
+            <h1>Untuk<br><em id="nama"></em></h1>
+
+            <p class="pesan" id="pesan"></p>
+            <p class="ttd" id="ttd">peluk hangat, Bayi Coding</p>
+
+            <div class="kirim">
+                <input id="teman" placeholder="nama temanmu">
+                <button id="salin">Salin link</button>
+            </div>
+            <p class="link" id="link"></p>
+        </div>
+    </div>
+
+<script>
+    const nama = new URLSearchParams(location.search).get("untuk") || "Pasukan Dot";
+    document.getElementById("nama").textContent = nama;
+
+    const pesan = [
+        "Tahun ini mungkin banyak error yang belum ketemu solusinya.",
+        "Tapi kamu tetap bertahan, tetap belajar, tetap ngoding.",
+        "Semoga 2027 lebih banyak berhasil daripada undefined.",
+        "Selamat Natal dan Tahun Baru!"
+    ].join("\n");
+
+    const amplop = document.getElementById("amplop");
+    const kartu = document.getElementById("kartu");
+    const elPesan = document.getElementById("pesan");
+
+    // pesan diketik huruf demi huruf
+    function ketikPesan(i = 0) {
+        if (i > pesan.length) {
+            document.getElementById("ttd").classList.add("tampil");
+            return;
+        }
+        elPesan.textContent = pesan.slice(0, i);
+        const jeda = pesan[i - 1] === "\n" ? 450 : 35;
+        setTimeout(() => ketikPesan(i + 1), jeda);
+    }
+
+    amplop.addEventListener("click", () => {
+        if (amplop.classList.contains("buka")) return;
+        amplop.classList.add("buka");
+        document.getElementById("petunjuk").style.opacity = 0;
+        setTimeout(() => {
+            kartu.classList.add("muncul");
+            ketikPesan();
+        }, 1400);
+    });
+
+    // bikin link kartu untuk teman
+    document.getElementById("salin").addEventListener("click", async () => {
+        const teman = document.getElementById("teman").value.trim();
+        if (!teman) return document.getElementById("teman").focus();
+        const link = location.href.split("?")[0] + "?untuk=" + encodeURIComponent(teman);
+        document.getElementById("link").textContent = link;
+        try {
+            await navigator.clipboard.writeText(link);
+            document.getElementById("salin").textContent = "Tersalin!";
+        } catch (e) {
+            document.getElementById("salin").textContent = "Salin manual";
+        }
+    });
+
+    // salju turun pelan
+    for (let i = 0; i < 70; i++) {
+        const s = document.createElement("div");
+        const ukuran = Math.random() * 4 + 2;
+        s.className = "salju";
+        s.style.width = ukuran + "px";
+        s.style.height = ukuran + "px";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.opacity = Math.random() * 0.6 + 0.3;
+        s.style.animationDuration = Math.random() * 6 + 6 + "s";
+        s.style.animationDelay = -Math.random() * 12 + "s";
+        document.body.appendChild(s);
+    }
+</script>
+</body>
+</html>
