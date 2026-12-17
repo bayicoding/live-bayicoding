@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dompet Anak Kos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-stone-100 text-slate-900">
+  <header class="border-b border-stone-200 bg-white">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+      <a class="flex items-center gap-3 font-semibold" href="#">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-900 text-sm text-white">DK</span>
+        <span>Dompet Kos</span>
+      </a>
+      <span id="bulanIni" class="text-sm text-slate-500"></span>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-5 py-8">
+    <div class="mb-7">
+      <p class="text-sm font-medium text-emerald-800">Catatan uang bulanan</p>
+      <h1 class="mt-1 text-3xl font-semibold tracking-tight">Uangmu masih aman?</h1>
+      <p class="mt-2 text-slate-600">Catat pengeluaran kecil sebelum lupa.</p>
+    </div>
+
+    <section class="grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl bg-emerald-950 p-6 text-white">
+        <p class="text-sm text-emerald-100">Sisa uang bulan ini</p>
+        <p id="saldoSisa" class="mt-3 text-4xl font-semibold tracking-tight">Rp0</p>
+        <p class="mt-5 text-sm text-emerald-100">
+          Dari budget <span id="budgetLabel" class="font-medium text-white">Rp0</span>
+        </p>
+      </div>
+
+      <form id="budgetForm" class="rounded-2xl border border-stone-200 bg-white p-6">
+        <label for="budgetInput" class="text-sm font-medium">Budget bulan ini</label>
+        <div class="mt-3 flex gap-2">
+          <input id="budgetInput" class="min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-2.5 outline-none focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/10"
+            type="number" min="1000" step="1000" required>
+          <button class="rounded-lg bg-emerald-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-800" type="submit">
+            Simpan
+          </button>
+        </div>
+        <p class="mt-3 text-xs text-slate-500">Bisa diganti kapan saja.</p>
+      </form>
+    </section>
+
+    <section class="mt-4 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl border border-stone-200 bg-white p-5">
+        <p class="text-sm text-slate-500">Total pengeluaran</p>
+        <p id="totalPengeluaran" class="mt-2 text-2xl font-semibold">Rp0</p>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-5">
+        <p class="text-sm text-slate-500">Jumlah transaksi</p>
+        <p id="jumlahTransaksi" class="mt-2 text-2xl font-semibold">0</p>
+      </div>
+    </section>
+
+    <div class="mt-4 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+      <form id="expenseForm" class="rounded-2xl border border-stone-200 bg-white p-6">
+        <h2 class="text-lg font-semibold">Tambah pengeluaran</h2>
+
+        <label for="namaPengeluaran" class="mt-5 block text-sm font-medium">Keperluan</label>
+        <input id="namaPengeluaran" class="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2.5 outline-none focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/10"
+          type="text" maxlength="60" placeholder="Contoh: makan siang" required>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="nominal" class="block text-sm font-medium">Jumlah</label>
+            <input id="nominal" class="mt-2 w-full rounded-lg border border-stone-300 px-3 py-2.5 outline-none focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/10"
+              type="number" min="1000" step="1000" placeholder="15000" required>
+          </div>
+          <div>
+            <label for="kategori" class="block text-sm font-medium">Kategori</label>
+            <select id="kategori" class="mt-2 w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 outline-none focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/10">
+              <option>Makan</option>
+              <option>Transportasi</option>
+              <option>Kebutuhan</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="mt-5 w-full rounded-lg bg-emerald-900 px-4 py-3 text-sm font-medium text-white hover:bg-emerald-800" type="submit">
+          Catat pengeluaran
+        </button>
+      </form>
+
+      <section class="rounded-2xl border border-stone-200 bg-white p-6">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-lg font-semibold">Pengeluaran terbaru</h2>
+          <span id="labelJumlah" class="text-sm text-slate-500"></span>
+        </div>
+        <p id="kosong" class="mt-8 rounded-xl bg-stone-50 px-4 py-8 text-center text-sm text-slate-500">
+          Belum ada pengeluaran. Catat transaksi pertamamu.
+        </p>
+        <ul id="daftarPengeluaran" class="mt-4 divide-y divide-stone-100"></ul>
+      </section>
+    </div>
+
+    <p id="pesan" class="mt-4 min-h-5 text-sm text-slate-500" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const KUNCI = "dompet-anak-kos";
+    const FORMAT_RUPIAH = new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0
+    });
+
+    let data = { budget: 1500000, pengeluaran: [] };
+    const tersimpan = localStorage.getItem(KUNCI);
+
+    if (tersimpan) {
+      try {
+        const hasil = JSON.parse(tersimpan);
+        if (Number.isFinite(hasil.budget) && Array.isArray(hasil.pengeluaran)) {
+          data = hasil;
+        }
+      } catch {
+        document.querySelector("#pesan").textContent = "Data lama tidak bisa dibaca. Mulai dengan catatan baru.";
+      }
+    }
+
+    const rupiah = nilai => FORMAT_RUPIAH.format(nilai);
+
+    function simpanData() {
+      try {
+        localStorage.setItem(KUNCI, JSON.stringify(data));
+        document.querySelector("#pesan").textContent = "Perubahan tersimpan di browser ini.";
+      } catch {
+        document.querySelector("#pesan").textContent = "Penyimpanan gagal. Coba kosongkan ruang browser.";
+      }
+    }
+
+    function tampilkanPengeluaran() {
+      const daftar = document.querySelector("#daftarPengeluaran");
+      const kosong = document.querySelector("#kosong");
+      daftar.replaceChildren();
+      kosong.hidden = data.pengeluaran.length > 0;
+
+      data.pengeluaran.forEach(item => {
+        const baris = document.createElement("li");
+        baris.className = "flex items-center justify-between gap-4 py-4";
+
+        const rincian = document.createElement("div");
+        const nama = document.createElement("p");
+        nama.className = "font-medium";
+        nama.textContent = item.nama;
+
+        const info = document.createElement("p");
+        info.className = "mt-1 text-sm text-slate-500";
+        info.textContent = `${item.kategori} · ${item.tanggal}`;
+        rincian.append(nama, info);
+
+        const aksi = document.createElement("div");
+        aksi.className = "flex shrink-0 items-center gap-3";
+
+        const jumlah = document.createElement("span");
+        jumlah.className = "font-medium";
+        jumlah.textContent = rupiah(item.jumlah);
+
+        const hapus = document.createElement("button");
+        hapus.className = "rounded-md px-2 py-1 text-sm text-slate-500 hover:bg-rose-50 hover:text-rose-700";
+        hapus.textContent = "Hapus";
+        hapus.type = "button";
+        hapus.setAttribute("aria-label", `Hapus ${item.nama}`);
+        hapus.addEventListener("click", () => {
+          data.pengeluaran = data.pengeluaran.filter(transaksi => transaksi.id !== item.id);
+          simpanData();
+          render();
+        });
+
+        aksi.append(jumlah, hapus);
+        baris.append(rincian, aksi);
+        daftar.append(baris);
+      });
+
+      document.querySelector("#labelJumlah").textContent =
+        `${data.pengeluaran.length} transaksi`;
+    }
+
+    function render() {
+      const total = data.pengeluaran.reduce((jumlah, item) => jumlah + item.jumlah, 0);
+      const sisa = data.budget - total;
+      const saldo = document.querySelector("#saldoSisa");
+
+      saldo.textContent = rupiah(sisa);
+      saldo.classList.toggle("text-rose-300", sisa < 0);
+      document.querySelector("#budgetLabel").textContent = rupiah(data.budget);
+      document.querySelector("#budgetInput").value = data.budget;
+      document.querySelector("#totalPengeluaran").textContent = rupiah(total);
+      document.querySelector("#jumlahTransaksi").textContent = data.pengeluaran.length;
+      tampilkanPengeluaran();
+    }
+
+    document.querySelector("#budgetForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const budget = Number(document.querySelector("#budgetInput").value);
+      if (!Number.isFinite(budget) || budget < 1000) return;
+
+      data.budget = budget;
+      simpanData();
+      render();
+    });
+
+    document.querySelector("#expenseForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const nama = document.querySelector("#namaPengeluaran").value.trim();
+      const jumlah = Number(document.querySelector("#nominal").value);
+      if (!nama || !Number.isFinite(jumlah) || jumlah < 1000) return;
+
+      data.pengeluaran.unshift({
+        id: `${Date.now()}-${Math.random()}`,
+        nama,
+        jumlah,
+        kategori: document.querySelector("#kategori").value,
+        tanggal: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short" })
+      });
+
+      simpanData();
+      render();
+      event.currentTarget.reset();
+    });
+
+    document.querySelector("#bulanIni").textContent =
+      new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+
+    render();
+  </script>
+</body>
+</html>
